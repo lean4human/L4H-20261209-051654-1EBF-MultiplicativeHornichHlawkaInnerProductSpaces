@@ -24,6 +24,30 @@
           "value": "这个乘积估计考察在任意实或复内积空间中，将 Hornich–Hlawka 不等式中的各个范数替换为 $\\ln(1+\\|\\cdot\\|)$ 后是否仍然成立。各因子均为正数，取对数即得到等价的和式不等式。"
         }
       },
+      "review": {
+        "boundary_cases": "The binders include the zero vector, the trivial carrier, cancellations of sums and equality. When z = 0, the two products have the same factors after dropping the factor 1.",
+        "correspondence": {
+          "conclusion": "The product for x + y, y + z, and z + x is at most the product for x, y, z, and x + y + z.",
+          "correspondence": "The frozen question uses ≥ with the four factors first. Lean swaps the two sides and uses ≤, so the direction and all seven factors agree.",
+          "definitions": "The induced norm is the norm compatible with the inner product on E. Every factor has the form 1 plus that norm on one vector, a pair sum, or the total sum.",
+          "hypotheses": "The structures are RCLike 𝕜, NormedAddCommGroup E and InnerProductSpace 𝕜 E. The proposition then quantifies over all x, y, and z of type E.",
+          "reviewer": "site-review-QIXBBGmnsDxvbsQmAnWvv2j0fayslt8QZ20i-8yrGIk",
+          "scope": "This review covers the unnumbered logarithmic extension to inner product spaces. Problem 5 on the same page separately asks which exponents in (1,2) admit the additive norm-power comparison.",
+          "source_statement": "The paragraph applying Theorem 8 to ln(1+t), immediately before Problem 5 in §6 on page 11 of arXiv:2407.03278v1, gives the scalar formula and records its extension to inner product spaces as unknown."
+        },
+        "dependencies": "The only explicit target import is Mathlib.Analysis.InnerProductSpace.Basic. Its inner-product and normed group structures suffice to express the statement in ℝ.",
+        "domains": "The two usual scalar fields instantiate RCLike and the induced norm has values in ℝ in both cases. The law depends only on the finite-dimensional span of the chosen triple and so applies to triples in an ambient space of any dimension.",
+        "evidence": {
+          "audit_sha256": "7189201c4d88cfa03daeb651fe0fd02e157276ed96b70f483dc7b67908e4ff35",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7f75cd96887935681f28e215085cf10cbcaa8fc8325ef401bd827fd9116ea69b"
+        },
+        "nonvacuity": "The real and complex lines satisfy the structures, and a real triple (1,1,1) gives 27 ≤ 32. Every E admits the zero triple, for which both products are 1.",
+        "preparer": "site-publication-ef68b450924edc65c7207253412ab0576a359d68",
+        "reviewer": "site-review-QIXBBGmnsDxvbsQmAnWvv2j0fayslt8QZ20i-8yrGIk",
+        "source_sha256": "ea53fe3ff30d52f32be906b4c5002bc96ae1d28750e7e3c2fb65f04ec9af512a",
+        "target_digest": "01d67ea01242b723a3c3929f0de005ff81c4d90cc4e56b8083ef342868f9a6bd"
+      },
       "source": {
         "authors": [
           "Dan-Ștefan Marinescu",
@@ -35,7 +59,7 @@
         "revision": "ef68b450924edc65c7207253412ab0576a359d68",
         "sha256": "ea53fe3ff30d52f32be906b4c5002bc96ae1d28750e7e3c2fb65f04ec9af512a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "01d67ea01242b723a3c3929f0de005ff81c4d90cc4e56b8083ef342868f9a6bd"
     }
   }
