@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-051654-1EBF-MultiplicativeHornichHlawkaInnerProductSpaces",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $E$ be a real or complex inner product space. Does the following inequality hold for every triple $x,y,z\\in E$?\n\n$$\n(1+\\|x\\|)(1+\\|y\\|)(1+\\|z\\|)(1+\\|x+y+z\\|)\n\\ge (1+\\|x+y\\|)(1+\\|y+z\\|)(1+\\|z+x\\|).\n$$",
+          "title": "The multiplicative Hornich–Hlawka inequality in real and complex inner product spaces",
+          "value": "The product bound asks whether the Hornich–Hlawka comparison survives replacing each norm by $\\ln(1+\\|\\cdot\\|)$ in every real or complex inner product space. Each factor is positive, so taking logarithms gives the equivalent sum inequality."
+        },
+        "zh": {
+          "statement": "设 $E$ 为实或复内积空间。对任意 $x,y,z\\in E$，下列不等式是否恒成立？\n\n$$\n(1+\\|x\\|)(1+\\|y\\|)(1+\\|z\\|)(1+\\|x+y+z\\|)\n\\ge (1+\\|x+y\\|)(1+\\|y+z\\|)(1+\\|z+x\\|).\n$$",
+          "title": "实与复内积空间中的乘法型 Hornich–Hlawka 不等式",
+          "value": "这个乘积估计考察在任意实或复内积空间中，将 Hornich–Hlawka 不等式中的各个范数替换为 $\\ln(1+\\|\\cdot\\|)$ 后是否仍然成立。各因子均为正数，取对数即得到等价的和式不等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dan-Ștefan Marinescu",
+          "Constantin P. Niculescu"
+        ],
+        "locator": "arXiv:2407.03278v1, §6, p. 11, the unnumbered paragraph beginning “Applying Theorem 8 to the function f (x) = ln(1 + x)” immediately before Problem 5.",
+        "path": "README.md",
+        "prior_credit": "Marinescu and Niculescu obtain the real-scalar case from Theorem 8, a result attributed to Paul Ressel. TrureTuring gives a Lean proof of the full inner-product-space extension in D5.S3.Geometry.MultiplicativeHornichHlawka.result at the cited revision.",
+        "revision": "ef68b450924edc65c7207253412ab0576a359d68",
+        "sha256": "ea53fe3ff30d52f32be906b4c5002bc96ae1d28750e7e3c2fb65f04ec9af512a"
+      },
+      "state": "preparing",
+      "target_digest": "01d67ea01242b723a3c3929f0de005ff81c4d90cc4e56b8083ef342868f9a6bd"
+    }
+  }
 }
