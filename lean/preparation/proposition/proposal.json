@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $E$ be a real or complex inner product space.",
+      "id": "scalar-and-space",
+      "lean_fragment": "∀ (𝕜 : Type) [RCLike 𝕜] (E : Type) [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The norm is induced by the inner product on $E$. The vectors range over all of $E$, with no dimension or completeness requirement.",
+      "id": "induced-norm-and-domains",
+      "lean_fragment": "  ∀ (𝕜 : Type) [RCLike 𝕜] (E : Type) [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]\n    (x y z : E),\n    (1 + ‖x + y‖) * (1 + ‖y + z‖) * (1 + ‖z + x‖) ≤\n      (1 + ‖x‖) * (1 + ‖y‖) * (1 + ‖z‖) * (1 + ‖x + y + z‖)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every triple $x,y,z\\in E$?",
+      "id": "universal-triple",
+      "lean_fragment": "(x y z : E),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(1+\\|x\\|)(1+\\|y\\|)(1+\\|z\\|)(1+\\|x+y+z\\|)\n\\ge (1+\\|x+y\\|)(1+\\|y+z\\|)(1+\\|z+x\\|).",
+      "id": "seven-factor-inequality",
+      "lean_fragment": "    (1 + ‖x + y‖) * (1 + ‖y + z‖) * (1 + ‖z + x‖) ≤\n      (1 + ‖x‖) * (1 + ‖y‖) * (1 + ‖z‖) * (1 + ‖x + y + z‖)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ef68b450924edc65c7207253412ab0576a359d68",
+  "reading": {
+    "en": {
+      "contribution": "The extension puts the seven norm factors of the scalar formula into an arbitrary real or complex inner product space and asks for the same weak inequality on every triple of vectors.",
+      "credit": "Dan-Ștefan Marinescu and Constantin P. Niculescu recorded the open extension in the unnumbered logarithm paragraph of §6, page 11 of arXiv:2407.03278v1. They obtained the scalar version from Theorem 8, which they attribute to Paul Ressel.",
+      "motivation": "The additive Hornich–Hlawka comparison places three pairwise sums against the individual arguments and their total. Applying the logarithmic transform to each norm asks for the corresponding product comparison.",
+      "statement": "Let $E$ be a real or complex inner product space. Does the following inequality hold for every triple $x,y,z\\in E$?\n\n$$\n(1+\\|x\\|)(1+\\|y\\|)(1+\\|z\\|)(1+\\|x+y+z\\|)\n\\ge (1+\\|x+y\\|)(1+\\|y+z\\|)(1+\\|z+x\\|).\n$$",
+      "title": "The multiplicative Hornich–Hlawka inequality in real and complex inner product spaces"
+    },
+    "zh": {
+      "contribution": "原题将实数绝对值公式的七个因子逐一换成由内积诱导的范数，询问这一弱不等式是否对任意实或复内积空间中的每组三个向量成立。",
+      "credit": "Dan-Ștefan Marinescu 和 Constantin P. Niculescu 在 arXiv:2407.03278v1 第 6 节第 11 页未编号的对数段落提出这一推广。他们从归功于 Paul Ressel 的定理 8 推得实数情形。",
+      "motivation": "加法型 Hornich–Hlawka 不等式比较三个两两向量和的范数与三个单向量及总和的范数。对每项取 ln(1+t) 后，相应的和式比较等价于这里的乘积比较。",
+      "statement": "设 $E$ 为实或复内积空间。对任意 $x,y,z\\in E$，下列不等式是否恒成立？\n\n$$\n(1+\\|x\\|)(1+\\|y\\|)(1+\\|z\\|)(1+\\|x+y+z\\|)\n\\ge (1+\\|x+y\\|)(1+\\|y+z\\|)(1+\\|z+x\\|).\n$$",
+      "title": "实与复内积空间中的乘法型 Hornich–Hlawka 不等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-051654-1EBF-MultiplicativeHornichHlawkaInnerProductSpaces",
+  "review_scope": {
+    "boundary_cases": "The binders include the zero vector, the trivial carrier, cancellations of sums and equality. When z = 0, the two products have the same factors after dropping the factor 1.",
+    "correspondence": {
+      "conclusion": "The product for x + y, y + z, and z + x is at most the product for x, y, z, and x + y + z.",
+      "correspondence": "The frozen question uses ≥ with the four factors first. Lean swaps the two sides and uses ≤, so the direction and all seven factors agree.",
+      "definitions": "The induced norm is the norm compatible with the inner product on E. Every factor has the form 1 plus that norm on one vector, a pair sum, or the total sum.",
+      "hypotheses": "The structures are RCLike 𝕜, NormedAddCommGroup E and InnerProductSpace 𝕜 E. The proposition then quantifies over all x, y, and z of type E.",
+      "reviewer": "site-review-QIXBBGmnsDxvbsQmAnWvv2j0fayslt8QZ20i-8yrGIk",
+      "scope": "This review covers the unnumbered logarithmic extension to inner product spaces. Problem 5 on the same page separately asks which exponents in (1,2) admit the additive norm-power comparison.",
+      "source_statement": "The paragraph applying Theorem 8 to ln(1+t), immediately before Problem 5 in §6 on page 11 of arXiv:2407.03278v1, gives the scalar formula and records its extension to inner product spaces as unknown."
+    },
+    "dependencies": "The only explicit target import is Mathlib.Analysis.InnerProductSpace.Basic. Its inner-product and normed group structures suffice to express the statement in ℝ.",
+    "domains": "The two usual scalar fields instantiate RCLike and the induced norm has values in ℝ in both cases. The law depends only on the finite-dimensional span of the chosen triple and so applies to triples in an ambient space of any dimension.",
+    "nonvacuity": "The real and complex lines satisfy the structures, and a real triple (1,1,1) gives 27 ≤ 32. Every E admits the zero triple, for which both products are 1.",
+    "preparer": "site-publication-ef68b450924edc65c7207253412ab0576a359d68",
+    "reviewer": "site-review-QIXBBGmnsDxvbsQmAnWvv2j0fayslt8QZ20i-8yrGIk",
+    "source_sha256": "ea53fe3ff30d52f32be906b4c5002bc96ae1d28750e7e3c2fb65f04ec9af512a",
+    "target_digest": "01d67ea01242b723a3c3929f0de005ff81c4d90cc4e56b8083ef342868f9a6bd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dan-Ștefan Marinescu",
+      "Constantin P. Niculescu"
+    ],
+    "locator": "arXiv:2407.03278v1, §6, p. 11, the unnumbered paragraph beginning “Applying Theorem 8 to the function f (x) = ln(1 + x)” immediately before Problem 5.",
+    "path": "README.md",
+    "prior_credit": "Marinescu and Niculescu obtain the real-scalar case from Theorem 8, a result attributed to Paul Ressel. TrureTuring gives a Lean proof of the full inner-product-space extension in D5.S3.Geometry.MultiplicativeHornichHlawka.result at the cited revision.",
+    "revision": "ef68b450924edc65c7207253412ab0576a359d68",
+    "sha256": "ea53fe3ff30d52f32be906b4c5002bc96ae1d28750e7e3c2fb65f04ec9af512a"
+  },
+  "source_digest": "ea53fe3ff30d52f32be906b4c5002bc96ae1d28750e7e3c2fb65f04ec9af512a",
+  "sources": {
+    "README.md": {
+      "sha256": "ea53fe3ff30d52f32be906b4c5002bc96ae1d28750e7e3c2fb65f04ec9af512a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.InnerProductSpace.Basic\n\n/-- The inner-product-space extension of the multiplicative Hornich–Hlawka inequality. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (𝕜 : Type) [RCLike 𝕜] (E : Type) [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]\n    (x y z : E),\n    (1 + ‖x + y‖) * (1 + ‖y + z‖) * (1 + ‖z + x‖) ≤\n      (1 + ‖x‖) * (1 + ‖y‖) * (1 + ‖z‖) * (1 + ‖x + y + z‖)\n",
+    "state": "preparing",
+    "target_digest": "01d67ea01242b723a3c3929f0de005ff81c4d90cc4e56b8083ef342868f9a6bd"
+  },
+  "target_id": "proposition"
+}

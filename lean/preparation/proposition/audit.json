@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The real and complex fields both instantiate RCLike. The zero-dimensional inner product space is included and all seven factors there equal one.",
+      "clause": "scalar-and-space",
+      "conclusion": "For each eligible E the pair-sum product is bounded above by the product for the three vectors and their total sum.",
+      "definitions": "RCLike provides the real or complex scalar structure up to isometry. InnerProductSpace 𝕜 E equips the normed additive carrier with its compatible scalar inner product.",
+      "dependencies": "Mathlib.Analysis.InnerProductSpace.Basic exposes the class and norm used in the target. The target expresses an elementary real comparison of those norms.",
+      "hypotheses": "The carrier has NormedAddCommGroup and InnerProductSpace structures. These supply vector addition, the real-valued norm, and the inner-product compatibility used in the formulation.",
+      "nonvacuity": "The usual real line and complex line with their canonical inner products instantiate the binders, allowing both zero and nonzero vectors.",
+      "quantifiers": "The universal binders for 𝕜 and E precede all vector binders, so the same assertion concerns every eligible scalar field and carrier.",
+      "scope_and_credit": "Marinescu and Niculescu identify the inner-product extension in the unnumbered logarithm paragraph in §6 of arXiv:2407.03278v1. Their introduction uses real and complex Hilbert spaces.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When any argument is zero, the surviving factors coincide on both sides after multiplying by 1 + ‖0‖ = 1. Zero pair sums and zero total sums also give well-defined factors equal to one.",
+      "clause": "induced-norm-and-domains",
+      "conclusion": "Substituting the induced norm for the paper’s absolute value yields the seven positive real factors in the registered product comparison.",
+      "definitions": "The norm notation uses the norm of the NormedAddCommGroup E instance. InnerProductSpace 𝕜 E ties it to the inner product by the norm-square compatibility law.",
+      "dependencies": "Mathlib provides both norm compatibility with the inner product and ordinary addition on the carrier. The proposition forms the products directly in ℝ.",
+      "hypotheses": "The displayed binders place neither a dimension bound nor a completeness condition on E. A triple and its sums remain in the finite-dimensional span of that triple even in a larger ambient space.",
+      "nonvacuity": "The standard norm on ℝ recovers the absolute-value formula. Complex spaces and spaces of dimension greater than one also satisfy the class assumptions.",
+      "quantifiers": "E ranges over carriers of the stated structures and each triple ranges over the entire carrier. All seven sums and norms are taken in the same E.",
+      "scope_and_credit": "The word “extension” in the survey’s logarithm paragraph calls for using the norm induced by the vector-space inner product in each position occupied by absolute value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-zero assignment yields 1 ≤ 1. Repeated or opposite vectors may coincide or cancel inside a sum and their factors remain defined.",
+      "clause": "universal-triple",
+      "conclusion": "A single real inequality is asserted for each assignment of the three vectors, with all seven factors evaluated on that same assignment.",
+      "definitions": "The expressions x + y, y + z, z + x, and x + y + z use addition on E. Associativity makes the parenthesization of the total sum immaterial.",
+      "dependencies": "Mathlib supplies the additive group law and norm on E. The proposition uses the vector operations in the imported Basic module and the standard order on the real numbers.",
+      "hypotheses": "Each of x, y, and z is supplied by membership in E. The universal binders allow zero, repeated, opposite, linearly dependent, and linearly independent vectors.",
+      "nonvacuity": "On the ordinary real line the universal quantifier includes, for example, the triple (1, 1, 1), giving pair-sum product 27 and other product 32.",
+      "quantifiers": "The binder (x y z : E) is inside the universal quantification over scalars and space and introduces three unrestricted elements of the same E.",
+      "scope_and_credit": "The paper says “for all x, y, z ∈ R” for the scalar formula. The remark extends the ambient domain to an inner product space while retaining the full universal triple.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison is weak and admits equality. A zero vector or a cancellation merely replaces an associated factor by one and requires no exception.",
+      "clause": "seven-factor-inequality",
+      "conclusion": "The paper and README put the product for x, y, z, and x + y + z on the left of ≥. Lean puts the product for x + y, y + z, and z + x on the left of the equivalent ≤.",
+      "definitions": "Each of the seven factors is a real number of the form one plus a vector norm. Lean infers the type ℝ from the norm and uses ordinary real multiplication and order.",
+      "dependencies": "The product formulation uses only norm, addition, multiplication, and order. The logarithm motivates the expression because it transforms the positive products into sums.",
+      "hypotheses": "The norms are nonnegative by the normed group structure, so every factor is at least one. The inequality adds no sign conditions on the vectors.",
+      "nonvacuity": "There are strict instances as well as equality instances. In the real line, x = y = z = 1 yields 27 ≤ 32, while x = y = z = 0 yields equality.",
+      "quantifiers": "The displayed bound is the body of the universal proposition. The same x, y, and z determine all three pair sums and the four remaining arguments.",
+      "scope_and_credit": "The fixed arXiv version gives the real-scalar formula via the logarithm and records its inner-product extension as unknown in 2024. The seven factors follow that paragraph.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7f75cd96887935681f28e215085cf10cbcaa8fc8325ef401bd827fd9116ea69b",
+  "repository": "lean4human/L4H-20261209-051654-1EBF-MultiplicativeHornichHlawkaInnerProductSpaces",
+  "reviewer_operation": "site-review-QIXBBGmnsDxvbsQmAnWvv2j0fayslt8QZ20i-8yrGIk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed paper gives all seven factors explicitly in the known real-scalar comparison, then identifies the extension to inner product spaces. The frozen statement preserves all factors, their signs, the weak direction, and universal quantification over the three vectors while replacing absolute value by the induced norm. The Lean field and carrier classes express the same real and complex scope, and the clause anchors cover the scalar and space domains, their norm assumptions, the full vector quantifier, and the entire product comparison. Problem 5 has its own exponent parameter and separate target.",
+  "source_digest": "ea53fe3ff30d52f32be906b4c5002bc96ae1d28750e7e3c2fb65f04ec9af512a",
+  "target_id": "proposition"
+}
